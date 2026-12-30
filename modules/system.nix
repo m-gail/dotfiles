@@ -69,11 +69,12 @@
     wget
     git
     acpi
+    xhost
   ];
 
   programs.dconf.enable = true;
   programs.zsh.enable = true;
-  programs.hyprland.enable = true;
+  programs.niri.enable = true;
   programs.nix-ld.enable = true;
 
   # List services that you want to enable:

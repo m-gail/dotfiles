@@ -3,20 +3,21 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
-    caelestia-shell = {
-      url = "github:caelestia-dots/shell";
+    noctalia = {
+      url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     findproject-src = {
       url = "github:m-gail/findproject-rs";
       flake = false;
     };
+    zwift.url = "github:netbrain/zwift";
     home-manager.url = "github:nix-community/home-manager/release-26.05";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
-    inputs@{ nixpkgs, home-manager, ... }:
+    inputs@{ nixpkgs, home-manager, zwift, ... }:
     {
       nixosConfigurations = {
         nixos = nixpkgs.lib.nixosSystem {
@@ -38,6 +39,7 @@
           system = "x86_64-linux";
           specialArgs = { inherit inputs; };
           modules = [
+            zwift.nixosModules.zwift
             ./hosts/portable
             home-manager.nixosModules.home-manager
             {

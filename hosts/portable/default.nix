@@ -19,6 +19,18 @@
   boot.initrd.luks.devices."luks-9af117fd-ed5c-4409-a2a9-e72a3742c721".device = "/dev/disk/by-uuid/9af117fd-ed5c-4409-a2a9-e72a3742c721";
   networking.hostName = "portable"; # Define your hostname.
 
+  programs.zwift.enable = true;
+
+  hardware.bluetooth.enable = true;
+  hardware.bluetooth.powerOnBoot = true; 
+
+  networking = {
+    firewall = {
+      allowedUDPPorts = [3022 3024];
+      allowedTCPPorts = [21587 21588];
+    };
+  };
+
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
   #

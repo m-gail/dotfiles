@@ -1,7 +1,7 @@
 git:
-  pagers:
+  diffRenderers:
     - colorArg: always
-      pager: delta --dark --paging=never --line-numbers --tabs 4
+      command: delta --dark --paging=never --line-numbers --tabs 4
 gui:
   border: 'rounded'
   theme:
