@@ -53,22 +53,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1792506237,
-        "narHash": "sha256-Q/8KLB6jNfpaUN1HAedE/u/Et9feE/zYSsutBLKrCFk=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "5adc50831c259f87faeb09ddf930d43597197473",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "ref": "nixpkgs-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "noctalia": {
       "inputs": {
         "nixpkgs": [
@@ -94,26 +78,7 @@
         "findproject-src": "findproject-src",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",
-        "noctalia": "noctalia",
-        "zwift": "zwift"
-      }
-    },
-    "zwift": {
-      "inputs": {
-        "nixpkgs": "nixpkgs_2"
-      },
-      "locked": {
-        "lastModified": 1792919290,
-        "narHash": "sha256-0oNgiNVuvBDLi+liH7uy/qg9XSkmVRdP9MKSPV/+F2E=",
-        "owner": "netbrain",
-        "repo": "zwift",
-        "rev": "6f5dcacc2d8231d9aa76ef452d7c51a27d774e02",
-        "type": "github"
-      },
-      "original": {
-        "owner": "netbrain",
-        "repo": "zwift",
-        "type": "github"
+        "noctalia": "noctalia"
       }
     }
   },

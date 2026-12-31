@@ -22,8 +22,14 @@
     loader.timeout = 0;
   };
 
-  # Enable networking
-  networking.networkmanager.enable = true;
+
+  networking = {
+    networkmanager.enable = true;
+    firewall = {
+      allowedUDPPorts = [22000];
+      allowedTCPPorts = [22000 21027];
+    };
+  };
 
   # Set your time zone.
   time.timeZone = "Europe/Vienna";

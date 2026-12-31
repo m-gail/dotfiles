@@ -1,4 +1,4 @@
-{ config, pkgs, inputs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 let
   dots = "${config.home.homeDirectory}/.dotfiles";
@@ -52,6 +52,10 @@ in
   ];
 
   fonts.fontconfig.enable = true;
+
+  services.syncthing = {
+    enable = true;
+  };
 
   programs.noctalia = {
     enable = true;
@@ -210,7 +214,7 @@ in
       ExtensionSettings = let
         moz = short: "https://addons.mozilla.org/firefox/downloads/latest/${short}/latest.xpi";
       in {
-        "*".installation_mode = "blocked";
+        # "*".installation_mode = "blocked";
 
         "uBlock0@raymondhill.net" = {
           install_url       = moz "ublock-origin";
@@ -278,6 +282,12 @@ in
   xdg.configFile."nvim".source = link "config/vim/.config/nvim";
   home.file.".zshrc".source = link "config/zsh/.zshrc";
   home.file."Pictures/Wallpapers".source = link "wallpapers";
+
+  home.activation.cloneDoom = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    if [ ! -e "${config.xdg.configHome}/emacs" ]; then
+      run ${pkgs.git}/bin/git clone --depth 1 https://github.com/doomemacs/core "${config.xdg.configHome}/emacs"
+    fi
+  '';
 
   home.stateVersion = "26.05";
 }
