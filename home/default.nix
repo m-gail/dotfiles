@@ -40,7 +40,6 @@ in
     tmux
     tree-sitter
     fzf
-    prismlauncher
     emacs
     android-studio
     discord

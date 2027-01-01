@@ -9,7 +9,6 @@
 
     # Enable "Silent boot"
     consoleLogLevel = 3;
-    initrd.verbose = false;
     kernelParams = [
       "quiet"
         "rd.udev.log_level=3"
@@ -76,6 +75,8 @@
     git
     acpi
     xhost
+    xwayland-satellite
+    bibata-cursors
   ];
 
   programs.dconf.enable = true;
@@ -84,8 +85,16 @@
   programs.nix-ld.enable = true;
 
   # List services that you want to enable:
-  services.displayManager.gdm = {
+  services.displayManager.noctalia-greeter = {
     enable = true;
+    settings = {
+      cursor.size = 24;
+      keyboard.layout = "us";
+    };
+    cursorTheme = {
+      package = pkgs.bibata-cursors;
+      name = "Bibata-Modern-Classic";
+    };
   };
   services.upower.enable = true;
 }
