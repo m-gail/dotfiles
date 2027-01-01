@@ -18,6 +18,18 @@
   boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  fileSystems."/mnt/disk/wdhdd" = {
+    device = "/dev/disk/by-label/Backup";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
+  fileSystems."/mnt/disk/ssd120" = {
+    device = "/dev/disk/by-label/SSD120";
+    fsType = "ext4";
+    options = [ "nofail" ];
+  };
+
   networking.hostName = "mainframe"; # Define your hostname.
   zramSwap.enable = true;
 

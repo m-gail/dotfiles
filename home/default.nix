@@ -41,6 +41,7 @@ in
     tree-sitter
     fzf
     emacs
+    hunspell
     android-studio
     discord
     spotify

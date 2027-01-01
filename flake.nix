@@ -65,5 +65,10 @@
           ];
         };
       };
+
+      templates.devshell = {
+        path = ./templates/devshell;
+        description = "Simple devshell";
+      };
     };
 }

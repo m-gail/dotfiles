@@ -63,3 +63,7 @@ function pyenvinit ()
     [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
     eval "$(pyenv init -)"
 }
+
+# nix
+alias dev="nix develop -c zsh"
+alias devinit="nix flake init -t ~/.dotfiles#devshell"
