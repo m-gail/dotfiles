@@ -48,6 +48,7 @@ in
     kitty
     nautilus
     scrcpy
+    ncdu
     (callPackage ../modules/findproject.nix { src = inputs.findproject-src; })
   ];
 
